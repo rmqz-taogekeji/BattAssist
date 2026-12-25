@@ -107,7 +107,7 @@ brew install xcodegen
 bash scripts/build_ipa.sh
 ```
 
-脚本会生成未签名 IPA；自签工具重新签名后安装即可。仓库同时提供 GitHub Actions 工作流（`.github/workflows/ci.yml`），推送标签 `v*` 可自动构建并发布 Release。
+脚本会生成未签名 IPA；自签工具重新签名后安装即可。
 
 ### Linux 交叉编译
 
@@ -151,7 +151,6 @@ BattAssist/
 │   └── Assets.xcassets/            # App 图标与强调色
 ├── scripts/build_ipa.sh
 ├── docs/                           # 图标
-└── .github/workflows/ci.yml
 ```
 
 ## 已知限制

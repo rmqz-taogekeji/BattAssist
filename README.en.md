@@ -107,7 +107,7 @@ brew install xcodegen
 bash scripts/build_ipa.sh
 ```
 
-The script produces an unsigned IPA; re-sign with your sideloading tool and install. The repo also includes a GitHub Actions workflow (`.github/workflows/ci.yml`) that builds and publishes a Release when a `v*` tag is pushed.
+The script produces an unsigned IPA; re-sign with your sideloading tool and install. 
 
 ### Linux cross-compilation
 
@@ -151,7 +151,6 @@ BattAssist/
 │   └── Assets.xcassets/            # App icon & accent color
 ├── scripts/build_ipa.sh
 ├── docs/                           # icon & preview
-└── .github/workflows/ci.yml
 ```
 
 ## Known Limitations
