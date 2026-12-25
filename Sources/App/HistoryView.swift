@@ -90,6 +90,37 @@ struct HistoryView: View {
     private var historySections: some View {
         let rows = entriesNewestFirst
         let capacityPoints = vm.history.filter { $0.nominalCapacity != nil }
+        let systemHealthPoints = vm.history.filter { $0.systemHealthPercent != nil }
+
+        if systemHealthPoints.count >= 2 {
+            Section("系统健康百分比趋势") {
+                Chart(systemHealthPoints) { entry in
+                    LineMark(
+                        x: .value("时间", entry.date),
+                        y: .value("系统健康度", entry.systemHealthPercent ?? 0)
+                    )
+                    .interpolationMethod(.catmullRom)
+                    .foregroundStyle(.teal)
+
+                    AreaMark(
+                        x: .value("时间", entry.date),
+                        y: .value("系统健康度", entry.systemHealthPercent ?? 0)
+                    )
+                    .interpolationMethod(.catmullRom)
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [.teal.opacity(0.25), .teal.opacity(0.02)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                }
+                .chartYScale(domain: .automatic(includesZero: false))
+                .frame(height: 140)
+                .padding(.vertical, 8)
+                .accessibilityLabel("系统健康百分比趋势图")
+            }
+        }
 
         if capacityPoints.count >= 2 {
             Section("满充容量变化") {
@@ -115,7 +146,7 @@ struct HistoryView: View {
                     )
                 }
                 .chartYScale(domain: .automatic(includesZero: false))
-                .frame(height: 180)
+                .frame(height: 140)
                 .padding(.vertical, 8)
                 .accessibilityLabel("满充容量变化图")
             }
