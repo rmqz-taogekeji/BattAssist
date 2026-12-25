@@ -57,7 +57,7 @@ struct AboutView: View {
                 }
 
                 Section("关于应用") {
-                    LabeledContent("开发者", value: "人民群众")
+                    LabeledContent("开发者", value: L("人民群众"))
                     LabeledContent("版本", value: appVersion)
                     LabeledContent("支持系统", value: "iOS 17.0 – iOS 27")
                     Link(destination: URL(string: "https://github.com/rmqz-taogekeji/BattAssist")!) {
@@ -67,7 +67,7 @@ struct AboutView: View {
 
                 Section("数据来源") {
                     LabeledContent("日志位置", value: "CrashReporter/Analytics")
-                    LabeledContent("读取方式", value: "只读 · 本地解析")
+                    LabeledContent("读取方式", value: L("只读 · 本地解析"))
                     LabeledContent("沙盒扩展", value: "hotd0g")
                 }
 
@@ -80,7 +80,7 @@ struct AboutView: View {
                 } header: {
                     Text("访问权限")
                 } footer: {
-                    Text("系统分析日志位于应用沙盒之外。若当前签名没有 com.apple.developer.siri 权限，hotd0g 会授权失败；此时可在 Facet / blobswap 中激活并复制沙盒 Token，再粘贴到这里。")
+                    Text("系统分析日志位于应用沙盒之外。若当前签名没有 com.apple.developer.siri 权限，hotd0g 会授权失败；此时可在 hotd0g 中激活并复制沙盒 Token，再粘贴到这里。")
                 }
 
                 Section("开源许可") {
@@ -111,6 +111,9 @@ struct SandboxTokenView: View {
     var body: some View {
         List {
             Section {
+                Link(destination: URL(string: "https://github.com/lostfnm/hotd0g")!) {
+                    Label("hotd0g 激活助手（GitHub）", systemImage: "link")
+                }
                 Button {
                     pasteFromClipboard()
                 } label: {
@@ -120,7 +123,7 @@ struct SandboxTokenView: View {
                     Button(role: .destructive) {
                         SandboxTokenStore.clearImportedTokens()
                         paths = []
-                        statusMessage = "已清除导入的 Token。"
+                        statusMessage = L("已清除导入的 Token。")
                     } label: {
                         Label("清除已导入 Token", systemImage: "trash")
                     }
@@ -128,7 +131,7 @@ struct SandboxTokenView: View {
             } header: {
                 Text("激活助手")
             } footer: {
-                Text("粘贴从 Facet 或 blobswap（hotd0g 激活助手）复制的沙盒 Token，即可让 BattAssist 直接访问 /private/var/mobile/Library，不需要当前签名本身带 com.apple.developer.siri 权限。")
+                Text("粘贴从 hotd0g 激活助手复制的沙盒 Token，即可让 BattAssist 直接访问 /private/var/mobile/Library，不需要当前签名本身带 com.apple.developer.siri 权限。")
             }
 
             if !paths.isEmpty {
@@ -167,15 +170,15 @@ struct SandboxTokenView: View {
     private func pasteFromClipboard() {
         guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
               !raw.isEmpty else {
-            statusMessage = "剪贴板为空。"
+            statusMessage = L("剪贴板为空。")
             return
         }
         let result = SandboxTokenStore.importTokens(raw)
         paths = SandboxTokenStore.activeTokenPaths
         if result.consumed > 0 {
-            statusMessage = "Token 已导入并激活。"
+            statusMessage = L("Token 已导入并激活。")
         } else {
-            statusMessage = "无效或已失效的沙盒 Token。"
+            statusMessage = L("无效或已失效的沙盒 Token。")
         }
     }
 }

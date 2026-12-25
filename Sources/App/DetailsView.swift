@@ -25,7 +25,7 @@ struct DetailsView: View {
                     ContentUnavailableView(
                         "暂无电池数据",
                         systemImage: "battery.0percent",
-                        description: Text(vm.errorMessage ?? "请先开启「共享 iPhone 分析」，并等待系统生成日志。")
+                        description: Text(vm.errorMessage ?? L("请先开启「共享 iPhone 分析」，并等待系统生成日志。"))
                     )
                 }
             }
@@ -54,7 +54,7 @@ struct DetailsView: View {
 
     private func healthSection(_ r: BatteryReport) -> some View {
         Section {
-            row("循环次数", r.cycleCount.map { "\($0) 次" })
+            row("循环次数", r.cycleCount.map { Lf("%lld 次", $0) })
             row("实际保持率", BatteryFormat.percent(r.actualRetentionPercent))
             row("标称健康度", BatteryFormat.percent(r.nominalHealthPercent))
             row("原始健康度", BatteryFormat.percent(r.rawHealthPercent))
@@ -115,7 +115,7 @@ struct DetailsView: View {
     private func safetySection(_ r: BatteryReport) -> some View {
         Section {
             row("安全事件合计", r.safetyEventTotal > 0 ? "\(r.safetyEventTotal)" : nil)
-            row("已检查事件项", r.safetyEventCount > 0 ? "\(r.safetyEventCount) 项" : nil)
+            row("已检查事件项", r.safetyEventCount > 0 ? Lf("%lld 项", r.safetyEventCount) : nil)
         } header: {
             Text("安全事件")
         } footer: {
@@ -140,7 +140,7 @@ struct DetailsView: View {
     // MARK: - 辅助
 
     @ViewBuilder
-    private func row(_ title: String, _ value: String?) -> some View {
+    private func row(_ title: LocalizedStringKey, _ value: String?) -> some View {
         LabeledContent(title) {
             Text(value ?? "--")
                 .foregroundStyle(value == nil ? Color.secondary : Color.primary)
@@ -158,6 +158,6 @@ struct DetailsView: View {
 
     private func authenticityText(_ r: BatteryReport) -> String? {
         guard let changed = r.batterySerialChanged else { return nil }
-        return changed == 0 ? "是" : "否（序列号已变更）"
+        return changed == 0 ? L("是") : L("否（序列号已变更）")
     }
 }

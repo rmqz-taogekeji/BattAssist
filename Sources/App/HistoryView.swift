@@ -17,7 +17,7 @@ struct HistoryView: View {
                 Section {
                     Button {
                         let ok = vm.recordHistoryNow()
-                        recordMessage = ok ? "已手动记录当前电池数据。" : "暂无可记录的电池数据，请先等待读取完成。"
+                        recordMessage = ok ? L("已手动记录当前电池数据。") : L("暂无可记录的电池数据，请先等待读取完成。")
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "plus.circle.fill")
@@ -168,7 +168,7 @@ struct HistoryView: View {
                 }
             }
         } header: {
-            Text("记录（\(vm.history.count) 条）")
+            Text(Lf("记录（%lld 条）", vm.history.count))
         } footer: {
             Text("每次打开 App 记录一次电池快照；2 小时内重复打开且电池数据没有变化时不会重复记录（手机电量与充电状态变化不计入判断）。也可点上方按钮手动记录；点击记录可查看完整内容，左滑可删除。")
         }
@@ -192,13 +192,13 @@ private struct HistoryRow: View {
 
                 HStack(spacing: 6) {
                     if let health = entry.healthPercent {
-                        Text(String(format: "健康 %.0f%%", health))
+                        Text(Lf("健康 %.0f%%", health))
                     }
                     if let system = entry.systemHealthPercent {
-                        Text("系统 \(String(format: "%.0f%%", system))")
+                        Text(Lf("系统 %.0f%%", system))
                     }
                     if let cycle = entry.cycleCount {
-                        Text("循环 \(cycle) 次")
+                        Text(Lf("循环 %lld 次", cycle))
                     }
                 }
                 .font(.caption)
@@ -209,10 +209,10 @@ private struct HistoryRow: View {
 
                 HStack(spacing: 6) {
                     if let design = entry.designCapacity {
-                        Text("设计 \(design) mAh")
+                        Text(Lf("设计 %lld mAh", design))
                     }
                     if let nominal = entry.nominalCapacity {
-                        Text("满充 \(nominal) mAh")
+                        Text(Lf("满充 %lld mAh", nominal))
                     }
                 }
                 .font(.caption)
@@ -223,13 +223,13 @@ private struct HistoryRow: View {
 
                 HStack(spacing: 6) {
                     if let temp = entry.avgTempC {
-                        Text(String(format: "温度 %.1f°C", temp))
+                        Text(Lf("温度 %.1f°C", temp))
                     }
                     if let power = entry.peakChargePowerW {
-                        Text(String(format: "峰值 %.1f W", power))
+                        Text(Lf("峰值 %.1f W", power))
                     }
                     if let ra = entry.weightedRa {
-                        Text("内阻 \(ra) mΩ")
+                        Text(Lf("内阻 %lld mΩ", ra))
                     }
                 }
                 .font(.caption)
@@ -256,7 +256,7 @@ struct HistoryDetailView: View {
             Section("健康与容量") {
                 row("电池健康", BatteryFormat.percent(entry.healthPercent))
                 row("系统显示健康度", BatteryFormat.percent(entry.systemHealthPercent))
-                row("循环次数", entry.cycleCount.map { "\($0) 次" })
+                row("循环次数", entry.cycleCount.map { Lf("%lld 次", $0) })
                 row("设计容量", BatteryFormat.mAh(entry.designCapacity))
                 row("当前满充容量", BatteryFormat.mAh(entry.nominalCapacity))
                 row("原始最大容量", BatteryFormat.mAh(entry.rawMaxCapacity))
@@ -293,10 +293,10 @@ struct HistoryDetailView: View {
 
     private var authenticityText: String? {
         guard let changed = entry.batterySerialChanged else { return nil }
-        return changed == 0 ? "是" : "否（序列号已变更）"
+        return changed == 0 ? L("是") : L("否（序列号已变更）")
     }
 
-    private func row(_ title: String, _ value: String?) -> some View {
+    private func row(_ title: LocalizedStringKey, _ value: String?) -> some View {
         LabeledContent(title) {
             Text(value ?? "--")
                 .foregroundStyle(value == nil ? Color.secondary : Color.primary)

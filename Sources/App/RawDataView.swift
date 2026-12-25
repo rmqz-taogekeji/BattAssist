@@ -45,7 +45,7 @@ struct RawDataView: View {
                     }
                 }
             } header: {
-                Text("\(items.count) / \(report.rawTelemetry.count) 个字段")
+                Text(Lf("%lld / %lld 个字段", items.count, report.rawTelemetry.count))
             } footer: {
                 Text("字段来自日志里的 last_value_* 键；点按数值可选中，右上角可一次复制全部。")
             }

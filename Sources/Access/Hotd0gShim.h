@@ -100,8 +100,8 @@ NSDictionary<NSString *, id> *hd_set_file_locked(NSString *path, BOOL locked);
 HD_SWIFT_NONISOLATED
 NSDictionary<NSString *, id> *hd_signing_info(void);
 
-/// Consumes an external sandbox-extension token string (e.g. from Facet or
-/// YangJiiii/blobswap). Returns the sandbox handle (>= 0) on success, or -1.
+/// Consumes an external sandbox-extension token string (e.g. from the
+/// hotd0g activation helper). Returns the sandbox handle (>= 0) on success, or -1.
 HD_SWIFT_NONISOLATED
 int64_t hd_consume_token(NSString *token);
 

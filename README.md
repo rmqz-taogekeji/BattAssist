@@ -1,6 +1,10 @@
 # BattAssist
 
 <p align="center">
+  <a href="README.md">简体中文</a> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <img src="docs/icon.png" width="120" alt="BattAssist 图标">
 </p>
 
@@ -44,6 +48,7 @@ BattAssist 读取 iPhone 每天生成的 Analytics 分析日志，在手机上�
   - 点击记录可查看完整详情（健康与容量、温度、电压电流、内阻、生产周、电芯原装、累计工作时间、安全事件等）；
   - 支持左滑删除单条、右上角菜单清空全部。
 - **关于**：开发者信息、版本号、支持系统范围、开源地址、数据来源、沙盒 Token 导入、开源许可与使用提示。
+- **语言**：简体中文 / English，跟随系统语言自动切换。
 - **界面**：系统分组列表、圆角卡片、SF Symbols、动态字体、深色模式与下拉刷新；在 iOS 26 及以上系统启用系统原生 Liquid Glass 外观（`UIDesignRequiresCompatibility = false`，并以 iOS 26 SDK 版本标记链接，使系统原生 TabBar、导航栏与工具栏自动呈现液态玻璃效果）。
 
 ## 安装
@@ -56,7 +61,7 @@ BattAssist 读取 iPhone 每天生成的 Analytics 分析日志，在手机上�
 
 1. 打开「设置 → 隐私与安全性 → 分析与改进 → 共享 iPhone 分析」，并保持系统已生成至少一天日志（刚开启时可能暂无数据）。
 2. 首次打开应用会自动读取；失败时展开页面底部的「诊断日志」查看具体卡在哪一步。
-3. 若当前签名没有 Siri 权限：在 Facet / blobswap 激活并复制沙盒 Token → 回到 BattAssist「关于 → 沙盒 Token → 从剪贴板粘贴 Token」，应用会自动重新读取。
+3. 若当前签名没有 Siri 权限：在 [hotd0g 激活助手](https://github.com/lostfnm/hotd0g) 中激活并复制沙盒 Token → 回到 BattAssist「关于 → 沙盒 Token → 从剪贴板粘贴 Token」，应用会自动重新读取。
 4. 下拉刷新或点右上角刷新按钮可重新解析；「概览」底部可导入 `.ips` 日志文件作为兜底。
 
 ## 读取原理
@@ -82,7 +87,7 @@ BattAssist 读取 iPhone 每天生成的 Analytics 分析日志，在手机上�
 
 hotd0g 的沙盒扩展令牌可以跨 App 复用：
 
-1. 安装 [Facet](https://github.com/huami1314/Facet) 或 blobswap 激活助手（需要带 `com.apple.developer.siri` 权限的证书签名，Bundle ID 与描述文件一致）。
+1. 安装 [hotd0g](https://github.com/lostfnm/hotd0g) 激活助手（需要带 `com.apple.developer.siri` 权限的证书签名，Bundle ID 与描述文件一致）。
 2. 在助手里点「激活并复制 Token」。
 3. 回到 BattAssist →「关于 → 沙盒 Token → 从剪贴板粘贴 Token」，提示「Token 已导入并激活」后会自动重读。
 4. Token 与设备、启动周期绑定，重启手机后需要重新激活并粘贴。
@@ -139,7 +144,10 @@ BattAssist/
 │   ├── Access/
 │   │   ├── Hotd0gShim.{h,m}        # 沙盒扩展（hotd0g）
 │   │   └── BattAssist-Bridging-Header.h
-│   ├── Resources/AppIconInApp.png  # 应用内展示的图标
+│   ├── Resources/
+│   │   ├── AppIconInApp.png        # 应用内展示的图标
+│   │   ├── en.lproj/               # 英文界面文案
+│   │   └── zh-Hans.lproj/          # 简体中文界面文案
 │   └── Assets.xcassets/            # App 图标与强调色
 ├── scripts/build_ipa.sh
 ├── docs/                           # 图标

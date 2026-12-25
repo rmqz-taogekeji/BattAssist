@@ -26,7 +26,7 @@ struct CardBox<Content: View>: View {
 struct MetricTile: View {
     let icon: String
     let tint: Color
-    let title: String
+    let title: LocalizedStringKey
     let value: String
     let unit: String?
 
@@ -68,7 +68,7 @@ struct MetricTile: View {
 // MARK: - 行
 
 struct InfoRow: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String?
 
     private var isEmpty: Bool {
@@ -146,16 +146,16 @@ enum BatteryFormat {
     static func hours(_ h: Int?) -> String? {
         guard let h, h > 0 else { return nil }
         if h >= 24 {
-            return String(format: "%d 小时（%.1f 天）", h, Double(h) / 24.0)
+            return Lf("%lld 小时（%.1f 天）", h, Double(h) / 24.0)
         }
-        return "\(h) 小时"
+        return Lf("%lld 小时", h)
     }
 
     static func week(_ w: Int?) -> String? {
         guard let w, w > 0 else { return nil }
         let yy = w / 100
         let year = yy < 20 ? 2020 + yy : 2000 + yy
-        return "\(year) 年第 \(w % 100) 周"
+        return Lf("%lld 年第 %lld 周", year, w % 100)
     }
 
     static func resistance(_ r: Int?) -> String? {

@@ -127,7 +127,7 @@ struct OverviewView: View {
                         copiedDiagnostics = true
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copiedDiagnostics = false }
                     } label: {
-                        Label(copiedDiagnostics ? "已复制" : "复制诊断日志", systemImage: copiedDiagnostics ? "checkmark" : "doc.on.doc")
+                        Label(copiedDiagnostics ? L("已复制") : L("复制诊断日志"), systemImage: copiedDiagnostics ? "checkmark" : "doc.on.doc")
                             .font(.footnote)
                     }
                     .disabled(vm.logs.isEmpty)
@@ -144,10 +144,10 @@ struct OverviewView: View {
     private var permissionHint: String? {
         let joined = vm.logs.joined(separator: "\n")
         if joined.contains("siri=absent") || joined.contains("bundleMatch=NO") {
-            return "诊断显示当前安装包没有生效 com.apple.developer.siri 权限，或 Bundle ID 与签名描述文件不一致。请换用带该权限的证书签名，或先用 Facet / blobswap 生成沙盒 Token，再到「关于 → 沙盒 Token」粘贴。"
+            return L("诊断显示当前安装包没有生效 com.apple.developer.siri 权限，或 Bundle ID 与签名描述文件不一致。请换用带该权限的证书签名，或先用 hotd0g 生成沙盒 Token，再到「关于 → 沙盒 Token」粘贴。")
         }
         if joined.contains("grant failed") || joined.contains("could not build the carrier") {
-            return "沙盒扩展授权失败。请到「关于 → 沙盒 Token」粘贴有效 Token，或换用包含 com.apple.developer.siri 的签名。"
+            return L("沙盒扩展授权失败。请到「关于 → 沙盒 Token」粘贴有效 Token，或换用包含 com.apple.developer.siri 的签名。")
         }
         return nil
     }
@@ -195,7 +195,7 @@ struct OverviewView: View {
                 tint: .blue,
                 title: "循环次数",
                 value: report.cycleCount.map { "\($0)" } ?? "--",
-                unit: report.cycleCount == nil ? nil : "次"
+                unit: report.cycleCount == nil ? nil : L("次")
             )
             MetricTile(
                 icon: "thermometer.medium",
@@ -228,11 +228,11 @@ struct OverviewView: View {
     private func footer(_ report: BatteryReport) -> some View {
         VStack(spacing: 4) {
             if let updated = vm.lastUpdated {
-                Text("更新于 \(updated.formatted(date: .omitted, time: .shortened))")
+                Text(Lf("更新于 %@", updated.formatted(date: .omitted, time: .shortened)))
             }
             Text("数据来自系统分析日志快照，并非实时电压或电流。")
             if !report.sourceName.isEmpty {
-                Text("来源：\(report.sourceName)")
+                Text(Lf("来源：%@", report.sourceName))
             }
         }
         .font(.caption2)
@@ -255,7 +255,7 @@ struct OverviewView: View {
 
     private func authenticityText(_ report: BatteryReport) -> String? {
         guard let changed = report.batterySerialChanged else { return nil }
-        return changed == 0 ? "是" : "否（序列号已变更）"
+        return changed == 0 ? L("是") : L("否（序列号已变更）")
     }
 
 }
